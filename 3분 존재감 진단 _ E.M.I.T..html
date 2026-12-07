@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0120)file:///C:/Users/yujun/Downloads/3%EB%B6%84%20%EC%A1%B4%EC%9E%AC%EA%B0%90%20%EC%A7%84%EB%8B%A8%20_%20E.M.I.T.%20(1).html -->
+<!-- saved from url=(0120)file:///C:/Users/yujun/Downloads/3%EB%B6%84%20%EC%A1%B4%EC%9E%AC%EA%B0%90%20%EC%A7%84%EB%8B%A8%20_%20E.M.I.T.%20(2).html -->
 <html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>존재감 진단 | E.M.I.T.</title>
@@ -853,9 +853,9 @@ function sendToSheet(r) {
       name: (window.userInfo || {}).name || '',
       phone: (window.userInfo || {}).phone || '',
       email: (window.userInfo || {}).email || '',
-      grade: r.stage.grade,
+      grade: r.noClearType ? '안정(유형 없음)' : types[r.main].name,   // 시트 '결과' 칸에 유형 이름이 들어감
       score: r.total,
-      type: r.noClearType ? '해당 없음' : types[r.main].name,
+      stage: r.stage.grade,   // 회복 단계 (시트에 stage 열을 만들면 저장됨)
       scoreA: r.sub.A,   // 감정 억제형 (0~12)
       scoreB: r.sub.B,   // 뒷걸음형 (0~12)
       scoreC: r.sub.C    // 투명인간형 (0~12)
